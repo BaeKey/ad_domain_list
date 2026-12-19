@@ -942,6 +942,7 @@ adashbc.m.taobao.com
 adashx.ut.amap.com
 adashx.ut.ele.me
 adashx.ut.youku.com
+adashx4ae.ut.taobao.com
 adashx4yt.m.taobao.com
 adatrix.com
 adbakbhknpczi.site
@@ -1283,7 +1284,6 @@ adrunnr.com
 ads-abc.com
 ads-api-o.api.leiniao.com
 ads-api.production.nebula-drupal.stuff.co.nz
-ads-api.stuff.co.nz
 ads-api.twitter.com
 ads-api.videy.co
 ads-bitcoin.com
@@ -1951,7 +1951,6 @@ aljothcgodyrw.space
 alkjwptwpvwzd.site
 all.cnzz.com.danuoyi.tbcache.com
 alldatenow.com
-allegemagnanimityensue.com
 allenmare.com
 allfreecounter.com
 alliedrebelcreative.com
@@ -2336,7 +2335,6 @@ antiquepillar.com
 antiquerelation.com
 antirustexistingtaking.com
 antlerlode.com
-antmyth.com
 antonythwartlead.com
 ants.vn
 anuricridable.com
@@ -2383,8 +2381,11 @@ api-engage-us.sitecorecloud.io
 api-hotmart-tracking-manager.hotmart.com
 api-js.mixpanel.com
 api-metric.gosweb.gosuslugi.ru
+api-secure.amplitude.com
+api-sr.eu.amplitude.com
 api-visitor-analytics.intercom.com
 api.afdback.ppsimg.com
+api.amplitude.com
 api.appsflyer.com
 api.branch.io
 api.brs.intl.miui.com
@@ -2392,6 +2393,7 @@ api.country.is
 api.croct.io
 api.dewmobile.net
 api.e.kuaishou.com
+api.eu.amplitude.com
 api.installer.xiaomi.com
 api.kingdata.ksyun.com
 api.kwaizt.com
@@ -2403,6 +2405,7 @@ api.shanghailingye.cn
 api.viglink.com
 api.visitorapi.com
 api.youtu.qq.com
+api2.amplitude.com
 api2.e.kuaishou.com
 api5-normal-quic-lf.ixigua.com
 apicit.net
@@ -2458,6 +2461,7 @@ applog.zijieapi.com
 applogios.uc.cn
 applovin.com
 applvn.com
+appmetrica.yandex.net
 appnext.com
 appocalypsis.com
 appoineditardwide.com
@@ -2887,7 +2891,6 @@ axp.news10.com
 axp.newsnationnow.com
 axp.thehill.com
 axp.wavy.com
-axp.wfla.com
 axp.wgntv.com
 axp.who13.com
 axp.wivb.com
@@ -4446,6 +4449,7 @@ cdn-eu.usefathom.com
 cdn-fileserver.com
 cdn-settings.segment.com
 cdn.9gtb.com
+cdn.amplitude.com
 cdn.b2.ai
 cdn.c-i.as
 cdn.chinaliftoff-creatives.io
@@ -5003,7 +5007,6 @@ coendouspare.com
 coerautsbdfpg.online
 coercivepoorly.com
 coffeavirify.com
-coffeefire.net
 coffinlapflight.com
 coggingbrocard.com
 cognatesyringe.com
@@ -6975,7 +6978,6 @@ decisivedrawer.com
 decomposebosscumbersome.com
 decomposeconversionpattern.com
 decomposemanly.com
-decorateadverb.com
 dedicatednetworks.com
 dedicateimaginesoil.com
 dedicationageunfortunately.com
@@ -7756,7 +7758,6 @@ drumsitoldfashioned.com
 drunkarddignifyheather.com
 drunkardlukecoverage.com
 drvdb9rcebidk.cloudfront.net
-drwfkzlumcyob.space
 dryerwasher.com
 dryperception.com
 dryqsjk.com
@@ -7971,6 +7972,7 @@ dszscg.com
 dszutx.com
 dszxic.com
 dt-tracker.mamikos.com
+dt.dbankcloud.ru
 dt00.net
 dt07.net
 dt3y1f1i1disy.cloudfront.net
@@ -10659,6 +10661,7 @@ godloveme.cn
 godoxevez.com
 godpvqnszo.com
 godroonrefrig.com
+godseedband.com
 goegesdfnnewf.site
 goesduck.com
 goilyklykgejy.website
@@ -11293,6 +11296,7 @@ heyhuwldmzxok.online
 heypreceding.com
 heyptsfbxntii.site
 heyserves.com
+heyzap.com
 hf5rbejvpwds.com
 hfc195b.com
 hfcqcubumdrpp.website
@@ -11594,6 +11598,7 @@ hotchat-im.iqiyi.com
 hotlinevarietymorrow.com
 hotllove.net
 hotlog.ru
+hotloss.com
 hotueyhvfuqhh.space
 hotwire-widget.dailywire.com
 houndinflateclassmate.com
@@ -12274,7 +12279,6 @@ incurableemptiness.com
 indeedpeculiaritybeams.com
 indefinitefunction.com
 indentsrondels.com
-indexeseconomicsenrage.com
 indexstats.com
 indexww.com
 indianbannerexchange.com
@@ -13023,7 +13027,6 @@ jlawrkjcpahca.space
 jlbmbquodyvxr.site
 jlbowtwjqkxoa.space
 jlecgcsdbleti.online
-jlhkumsptbwuz.site
 jlhmxduyftkae.site
 jlhoefzaqqbsz.online
 jlishsdaxkibb.space
@@ -13943,7 +13946,6 @@ landsideresendtrousers.com
 landslideprisonsimile.com
 landsuites.com
 landwaycru.com
-lanentablelanentablehood.com
 lanentablelanentablejessamyhenrietta.com
 languishmonthly.com
 lanistaconcepts.com
@@ -14288,7 +14290,6 @@ lisnkphenonfq.online
 list.z.qingting.fm
 listenedarsonproceedings.com
 listlesspropose.com
-listmenace.com
 lists.ccmbg.com
 lit.connatix.com
 litebeach.com
@@ -14496,6 +14497,7 @@ log.sina.cn
 log.snapdeal.com
 log.stat.kugou.com
 log.strawpoll.com
+log.strm.yandex.ru
 log.tbs.qq.com
 log.tpns.tencent.com
 log.vcgame.cn
@@ -14518,6 +14520,7 @@ logdy.com
 logger.co.kr
 logger.kataweb.it
 logger.omio.com
+logger.qmai.cn
 logger007.cam4.com
 logicprecursor.com
 logicschort.com
@@ -14852,7 +14855,6 @@ madcpms.com
 maddenwiped.com
 madeupice.com
 madeupteamspupil.com
-madmanbiological.com
 madmen2.alastonsuomi.com
 madrid.report.botm.transparentedge.io
 mads-fe.amazon.com
@@ -14910,7 +14912,6 @@ malthahooye.com
 mammocksambos.com
 mammothsweetheart.com
 mamshirt.com
-managespassengerpresent.com
 manateeacyloin.com
 mandatorypainter.com
 mangerolympicssnort.com
@@ -14944,7 +14945,6 @@ maredpt.com
 mareferncrawl.com
 marianneperiod.com
 marinadelifestyle.com
-marinadeworriesdurable.com
 marine.xhamster.com
 marine.xhamster2.com
 marine.xhamster3.com
@@ -15381,7 +15381,6 @@ microad.net
 microcounter.de
 midas-network.com
 middaycataract.com
-middaymishapnotice.com
 middayopened.com
 middensunrra.com
 middlejargon.com
@@ -17501,7 +17500,6 @@ overtakecharley.com
 overthrowgrass.com
 overtracking.com
 overturnelse.com
-overturnmarshaltowers.com
 overwebwhorl.com
 ovghljmcnxejx.online
 ovvghgmsdefhf.online
@@ -17653,6 +17651,7 @@ pahtky.tech
 pahtnf.tech
 pahtoa.tech
 pahtqo.tech
+pahtsx.tech
 pahtuo.tech
 pahtwt.tech
 pahtzh.tech
@@ -18494,7 +18493,6 @@ pophandler.net
 popin.cc
 popjanuary.shop
 poplardealtcarrying.com
-poplartenth.com
 popmansion.com
 popmixradio.com
 popmonetizer.net
@@ -18727,7 +18725,6 @@ prioritycucumbers.com
 prioritylotantagonize.com
 prioritysaliva.com
 prism-assets.online
-privacy.reverso.net
 privacysearching.com
 privacyspell.com
 private-hide.com
@@ -18752,7 +18749,6 @@ problemsmaillibel.com
 problemsmajority.com
 probtn.com
 proceedflow.com
-proceedingcredulous.com
 processedlizardadjoining.com
 processesshaken.com
 processingcontinuediligence.com
@@ -19378,7 +19374,6 @@ qklvxuapbdqtu.online
 qknfphbmncxdc.online
 qkosavpevkjzc.site
 qkrajptqgetsb.online
-qkuddzkexfiez.site
 qkzuoyocjmsgu.site
 qlcmnszrrzdsp.website
 qliqxaxsajpls.space
@@ -20005,6 +20000,7 @@ regenergize.com
 regimentchat.com
 regionads.ru
 regionalavouchcreeping.com
+regionconfig.amplitude.com
 registryshrillformality.com
 registrytodaylocked.com
 regretfinancially.com
@@ -20104,6 +20100,7 @@ report.23video.com
 report.ap.yandex-net.ru
 report.meituan.com
 report.nfa.qq.com
+report.qqweb.qq.com
 report.tencentmusic.com
 report.tv.kohesport.qq.com
 report1.biz
@@ -20417,6 +20414,7 @@ rmhfrtnd.com
 rmishe.com
 rmlkgtamllbku.space
 rmnbdofmorzzg.online
+rmonitor.qq.com
 rmqaquvofzwds.space
 rmqgscbitoadp.site
 rms-drcn.platform.dbankcloud.cn
@@ -20560,7 +20558,6 @@ rqjziglrehnil.website
 rqkswuggaymyt.site
 rqlezwobrltdu.online
 rqmgessslopfy.online
-rqrrujuxzpety.site
 rqswkiedmjkhu.space
 rqtrk.eu
 rqzcuqeexmjgh.site
@@ -21180,6 +21177,7 @@ secu.hagerty.com
 secure-assets.rubiconproject.com
 secure.flashtalking.com
 secureaddisplay.com
+secureae-edge.ikea.com
 secureanalytic.com
 secureanalytics.nedbank.co.za
 securecloud-dt.com
@@ -21923,6 +21921,7 @@ smetrics.dhl.de
 smetrics.dickssportinggoods.com
 smetrics.discounttire.com
 smetrics.dish.co
+smetrics.dish.com
 smetrics.dominos.com
 smetrics.donaldson.com
 smetrics.ehealthinsurance.com
@@ -21932,7 +21931,6 @@ smetrics.elsevier.com
 smetrics.enelenergia.it
 smetrics.enterprise.com
 smetrics.entrykeyid.com
-smetrics.equitable.com
 smetrics.etihad.com
 smetrics.eurekalert.org
 smetrics.europafm.com
@@ -22346,7 +22344,6 @@ somni.carecreditprovidercenter.com
 somni.creditonebank.com
 somni.deere.com
 somni.dsw.com
-somni.orvis.com
 somni.rei.com
 somni.sbimobility.com
 somni.sky.de
@@ -22412,7 +22409,6 @@ soxnhocmadklc.site
 soycdn.lol
 soyconfer.com
 sozlsiexijubh.website
-soznlghtktitc.website
 sp-wukong-tracker.b-cdn.net
 sp.aviasales.com
 sp.aviasales.ru
@@ -22501,7 +22497,6 @@ spirebaboon.com
 spiritdeserted.com
 spiritlag.com
 spirteddvaita.com
-spitefulleapraspberry.com
 spklmis.com
 splashfailed.com
 spleennest.com
@@ -22590,6 +22585,8 @@ squirestankie.com
 sqwiyhokurecf.online
 sqxbojbkjdved.online
 sqzoyfdzlcaoy.site
+sr-client-cfg.amplitude.com
+sr-client-cfg.eu.amplitude.com
 sraoyuvchtdja.site
 srbvjsnwkctno.site
 src.freshmarketer.in
@@ -22806,6 +22803,7 @@ stats.adobe.com
 stats.agl.com.au
 stats.appsflyer.com
 stats.asp24.pl
+stats.avito.ru
 stats.birgun.net
 stats.blogoscoop.net
 stats.bluebillywig.com
@@ -22832,6 +22830,7 @@ stats.lrb.co.uk
 stats.mako.co.il
 stats.mos.ru
 stats.mpthemes.net
+stats.music.xiaomi.com
 stats.nebula.fi
 stats.netbopdev.co.uk
 stats.newsweek.com
@@ -22841,6 +22840,7 @@ stats.polldaddy.com
 stats.proff.no
 stats.radio-canada.ca
 stats.rs-online.com
+stats.rustore.ru
 stats.sa-as.com
 stats.safeway.com
 stats.senty.com.au
@@ -22927,7 +22927,6 @@ stnt.express-scripts.com
 stoajotdjrzyr.site
 stoampaliy.net
 stockingsfiddlesophisticated.com
-stoletellsgets.com
 stomachmallow.com
 stomachscience.com
 stonierteddy.com
@@ -24471,7 +24470,6 @@ tremendoustime.com
 tremorhub.com
 trendemon.com
 trendii.com
-trends.newsmaxwidget.com
 trends.privacywall.org
 trentbereal.com
 treppenunky.com
@@ -24730,7 +24728,6 @@ tvgpueilyophl.space
 tvkygzrsdfycp.space
 tvlhgokjy.com
 tvlsiednsircj.online
-tvmulesmelt.com
 tvpixel.com
 tvqamnmdgqaes.space
 tvsohu-cm.cn.miaozhen.com
@@ -26411,6 +26408,7 @@ webtraxs.com
 webtrekk.net
 webvdelpqtncq.website
 webvisor.com
+webvisor.org
 webwap.org
 weby.aaas.org
 webztkbnubgup.space
@@ -27055,7 +27053,6 @@ xadsmart.com
 xafrpagtesteb.online
 xafszmuibdlps.site
 xahmegecwlclw.space
-xajgsjguxriuc.space
 xajyvcqiqpzmk.site
 xakthbllanwtn.space
 xamotrvpgkapn.site
