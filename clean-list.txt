@@ -891,7 +891,6 @@ ad.style
 ad.tencentmusic.com
 ad.thsi.cn
 ad.toutiao.com
-ad.tpmn.co.kr
 ad.us.sinaimg.cn
 ad.video-mech.ru
 ad.winrar.com.cn
@@ -1315,7 +1314,6 @@ ads.cdn.rovio.com
 ads.cup.com.cn
 ads.feelingtouch.com
 ads.funmora.com
-ads.gmodules.com
 ads.huan.tv
 ads.ign.com
 ads.inmobi.com
@@ -3419,6 +3417,7 @@ bifdfzioylxdu.online
 bifetfhzyqkgs.site
 biffingmatina.com
 bifocalacid.com
+big-brief.com
 bigboxads.com
 bigcrunch.com
 bigfishapparel.com
@@ -3594,6 +3593,7 @@ bluecava.com
 bluecollarmuse.com
 blueconic.net
 blueflowerfield.com
+bluenest.net
 blueparrot.media
 blueskyforest.com
 bluetrafficstream.com
@@ -4088,7 +4088,6 @@ butterburst.com
 buttergem.com
 buttery-cause.com
 buttery-sick.com
-buttondeeprootedbedside.com
 butwehaveino.com
 butyrhopers.com
 buvhlspktqqoi.online
@@ -4203,7 +4202,6 @@ c1dfvpyb.xyz
 c1exchange.com
 c2.gdt.qq.com
 c2505048e9.com
-c2shb.pubgw.yahoo.com
 c3metrics.com
 c3tag.com
 c4f59ba59b.com
@@ -5178,6 +5176,7 @@ confiant-integrations.net
 confiant.msn.com
 confideclassifiedtimer.com
 confidencetalks.com
+config-ltvp.inmobi.com
 config.cmpassport.com
 config.inmobi.com
 confinecloakroomnew.com
@@ -7121,6 +7120,7 @@ dev2pub.com
 devaluequalmrelative.com
 devastatedleech.com
 developdomicile.com
+developermedia.com
 devestseiren.com
 device9.com
 deviceinf.com
@@ -8002,6 +8002,7 @@ dttrk.com
 dtu2kitmpserg.cloudfront.net
 dtv5ske218f44.cloudfront.net
 dtvmlxoippfhm.site
+dtxngr.com
 dty0ycn35t4d2.cloudfront.net
 dtyamiadjnapm.space
 dtyry4ejybx0.cloudfront.net
@@ -9305,6 +9306,7 @@ faucetfiling.com
 faucetfoot.com
 faucetsuperficialalternative.com
 faultycanvas.com
+faves.grow.me
 favmaqyqgcirx.space
 favorite-mine.com
 fawgsjeeidnjp.space
@@ -10695,6 +10697,7 @@ google-analytics.com
 googleadsserving.cn
 googleanalytics.com
 googleapi.club
+googlecommerce.com
 googleoptimize.com
 googletraveladservices.com
 gooierworrit.com
@@ -11599,12 +11602,12 @@ hotlinevarietymorrow.com
 hotllove.net
 hotlog.ru
 hotloss.com
+hotsoz.com
 hotueyhvfuqhh.space
 hotwire-widget.dailywire.com
 houndinflateclassmate.com
 houndsouvenirs.com
 hourcontributor.com
-hourglasshookupviolation.com
 hourspaltrypointed.com
 housecarefullyidiotic.com
 householdjeopardy.com
@@ -14115,6 +14118,7 @@ lemonadds.com
 lemonpi.io
 lemonpier.com
 lemouwee.com
+lemrock.com
 lencfwgezcohg.site
 lengvjnpwzims.online
 lenkmio.com
@@ -14963,6 +14967,7 @@ marketing.modalife.com
 marketing.net.beate-uhse-movie.com
 marketleverage.com
 marketo.net
+marketperf.com
 markreptiloid.com
 marksdespitelinear.com
 markswaitingrouge.com
@@ -18436,6 +18441,7 @@ pojyreynpyzim.online
 poktmnpzdfzgc.online
 polaranalytics.com
 polararchbishopcalculated.com
+polarcdn-pentos.com
 polarcdn-terrax.com
 polarichip.com
 polarmobile.com
@@ -18456,6 +18462,7 @@ politicsgrowinghollow.com
 politytriumphal.com
 pollenunmoved.com
 pollpublicly.com
+polls.services.disqus.com
 pollutiondespite.com
 polluxnetwork.com
 poloptrex.com
@@ -18758,7 +18765,6 @@ processplantation.com
 proclaimsaneconviction.com
 proclamationnimble.com
 procollecting.com
-procuratorcauldron.com
 prod-events.nykaa.com
 prod-sponsoredads.mkt.zappos.com
 prodigalirrigate.com
@@ -19017,6 +19023,7 @@ pubonrace.com
 pubperf.com
 pubpowerplatform.io
 pubsrv.devhints.io
+pubstack.io
 pubstr.acs.org
 pubsunsethitherto.com
 pubtagmanager.com
@@ -19732,7 +19739,6 @@ rakutenadvertising.io
 rambo.xhamster.com
 rambunctiousflock.com
 ramlvunszdcxt.website
-rampjs-cdn.system1.com
 rampmetrics.com
 ramppopulateresponse.com
 ranchospsw.com
@@ -20717,7 +20723,6 @@ russianlovematch.com
 rustscrupulousstates.com
 rustydrawer.com
 ruswxgftoqkcq.space
-rutarget.ru
 rutblacknessplunged.com
 rutcomposureopt.com
 rutecwsieverf.online
@@ -21177,7 +21182,6 @@ secu.hagerty.com
 secure-assets.rubiconproject.com
 secure.flashtalking.com
 secureaddisplay.com
-secureae-edge.ikea.com
 secureanalytic.com
 secureanalytics.nedbank.co.za
 securecloud-dt.com
@@ -21921,7 +21925,6 @@ smetrics.dhl.de
 smetrics.dickssportinggoods.com
 smetrics.discounttire.com
 smetrics.dish.co
-smetrics.dish.com
 smetrics.dominos.com
 smetrics.donaldson.com
 smetrics.ehealthinsurance.com
@@ -22879,7 +22882,6 @@ steadfastseat.com
 steadfastsound.com
 steadfastsystem.com
 steakordeal.com
-steamabundanceslope.com
 steelhousemedia.com
 steelreproach.com
 steeptheme.com
@@ -23439,7 +23441,6 @@ tags.johnlewis.com
 tags.master-perf-tools.com
 tags.pw.adn.cloud
 tags.stepstone.com
-tagservice.maximus.mobkoi.com
 tagsrvcs.com
 tagtoo.co
 tagtracking.vibescm.com
@@ -23799,7 +23800,6 @@ throbbingcometprobability.com
 throbbingdisplaystub.com
 throbbingvagueforms.com
 throbexhaust.com
-throngbuildingunborn.com
 thronosgeneura.com
 throughalivemedication.com
 throughlnk.com
@@ -24452,7 +24452,6 @@ traxltbwvenps.website
 trc97.com
 trck.coomeet.com
 trck.digiteka.com
-trck.www4.zellepay.com
 trcktr.com
 trdezwtminfdy.space
 treasonexplanation.com
@@ -24691,6 +24690,7 @@ tuneengage.com
 tunefatigueclarify.com
 tuneupcant.com
 tunion-api.m.taobao.com
+tunnl.com
 tunosxicehwpb.space
 tuowknbkbwfve.online
 tuplebar.com
@@ -26582,7 +26582,6 @@ widget.faphouse.com
 widget.golfscape.com
 widget.justwatch.com
 widget.searchschoolsnetwork.com
-widget.sellwild.com
 widget.spoods.io
 widgetbe.com
 widgethouse.com
@@ -26985,7 +26984,6 @@ wwswhutcuchnh.site
 wwtfmeonvlazu.online
 www-google-analytics.l.google.com
 www-path.com
-www.trackingio.com
 wwwadcntr.com
 wwwdtpbjjlnlm.site
 wwxeyxdyyitzl.space
@@ -27769,6 +27767,7 @@ youngstermansionphrase.com
 your-local-dream.com
 youraccordanceparquet.com
 youradexchange.com
+yourbow.com
 yourcdnjs.com
 yourchain.info
 yourjsdelivery.com
