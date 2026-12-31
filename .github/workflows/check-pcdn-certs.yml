@@ -1,0 +1,375 @@
+name: Check PCDN Domain Certificates
+
+on:
+  schedule:
+    # 每月 1 日 19:00 UTC（= 北京时间次日 03:00）
+    - cron: '0 19 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-certs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: |
+          pip install requests
+
+      - name: Check PCDN Domain & Wildcard Certificates
+        run: |
+          python - <<'PYEOF'
+          import os
+          import socket
+          import ssl
+          import sys
+          import time
+          from datetime import datetime, timezone
+          from urllib.parse import quote
+
+          import requests
+
+          PCDN_FILE = "pcdn.txt"
+          COMMIT_MSG_FILE = "/tmp/pcdn_commit_msg.txt"
+          HEADERS = {
+              "User-Agent": "PCDN-Cert-Checker/1.0 (GitHub Actions)"
+          }
+          NOW = datetime.now(timezone.utc)
+
+
+          def parse_domain_from_line(line: str):
+              """从 pcdn.txt 单行提取域名；注释/空行/非域名规则返回 None。"""
+              stripped = line.strip()
+              if not stripped or stripped.startswith("#"):
+                  return None
+
+              if ":" in stripped:
+                  prefix, rest = stripped.split(":", 1)
+                  prefix = prefix.strip().lower()
+                  # 仅检测明确表示域名的规则，跳过 regexp/keyword 等非域名规则
+                  if prefix not in ("domain", "full"):
+                      return None
+                  domain = rest.strip()
+              else:
+                  domain = stripped
+
+              domain = domain.lower().strip().rstrip(".")
+              if domain.startswith("*."):
+                  domain = domain[2:]
+              if not domain or "." not in domain or " " in domain:
+                  return None
+              return domain
+
+
+          def parse_iso_utc(dt_str: str):
+              if not dt_str:
+                  return None
+              s = dt_str.strip()
+              if s.endswith("Z"):
+                  s = s[:-1] + "+00:00"
+              try:
+                  dt = datetime.fromisoformat(s)
+              except ValueError:
+                  return None
+              if dt.tzinfo is None:
+                  dt = dt.replace(tzinfo=timezone.utc)
+              return dt.astimezone(timezone.utc)
+
+
+          def query_certspotter(domain: str):
+              """
+              查询 SSLMate Cert Spotter API（返回当前未过期的证书，涵盖域名本身、所有子域名/泛域名及匹配的父级泛域名）。
+              返回: (ok: bool, unexpired_certs: list[datetime], error_msg: str)
+              """
+              url = (
+                  f"https://api.certspotter.com/v1/issuances"
+                  f"?domain={quote(domain)}"
+                  f"&include_subdomains=true"
+                  f"&match_wildcards=true"
+              )
+              for attempt in range(2):
+                  try:
+                      r = requests.get(url, headers=HEADERS, timeout=20)
+                      if r.status_code == 200:
+                          data = r.json()
+                          if not isinstance(data, list):
+                              return False, [], "CertSpotter 返回格式异常"
+                          expiries = []
+                          for item in data:
+                              dt = parse_iso_utc(item.get("not_after", ""))
+                              if dt and dt > NOW:
+                                  expiries.append(dt)
+                          return True, expiries, ""
+                      if r.status_code == 429:
+                          return False, [], "CertSpotter 触发限流 (429)"
+                      if r.status_code >= 500 and attempt == 0:
+                          time.sleep(3)
+                          continue
+                      return False, [], f"CertSpotter HTTP {r.status_code}"
+                  except Exception as e:
+                      if attempt == 0:
+                          time.sleep(3)
+                          continue
+                      return False, [], f"CertSpotter 请求异常: {e}"
+              return False, [], "CertSpotter 查询失败"
+
+
+          def query_crtsh(domain: str):
+              """
+              查询 crt.sh CT 日志（包含历史已过期和当前有效证书，涵盖域名本身及子域名/泛域名）。
+              返回: (ok: bool, total_count: int, valid_expiries: list[datetime], latest_expiry: datetime | None, error_msg: str)
+              """
+              url = f"https://crt.sh/?q={quote(domain)}&output=json"
+              last_err = ""
+              for attempt in range(3):
+                  try:
+                      r = requests.get(url, headers=HEADERS, timeout=30)
+                      if r.status_code == 200:
+                          text = r.text.strip()
+                          if not text:
+                              return True, 0, [], None, ""
+                          data = r.json()
+                          if not isinstance(data, list):
+                              return False, 0, [], None, "crt.sh 返回格式异常"
+                          valid_expiries = []
+                          latest_expiry = None
+                          for item in data:
+                              dt = parse_iso_utc(item.get("not_after", ""))
+                              if not dt:
+                                  continue
+                              if latest_expiry is None or dt > latest_expiry:
+                                  latest_expiry = dt
+                              if dt > NOW:
+                                  valid_expiries.append(dt)
+                          return True, len(data), valid_expiries, latest_expiry, ""
+                      last_err = f"crt.sh HTTP {r.status_code}"
+                  except Exception as e:
+                      last_err = f"crt.sh 请求异常: {e}"
+                  time.sleep(3 * (2 ** attempt))
+              return False, 0, [], None, last_err
+
+
+          def check_dns_status(domain: str):
+              """
+              通过 DoH 检查域名是否存在。
+              返回: 'EXISTS' | 'NXDOMAIN' | 'UNKNOWN'
+              """
+              endpoints = [
+                  (f"https://dns.google/resolve?name={quote(domain)}&type=A", HEADERS),
+                  (
+                      f"https://cloudflare-dns.com/dns-query?name={quote(domain)}&type=A",
+                      {**HEADERS, "Accept": "application/dns-json"},
+                  ),
+              ]
+              for url, hdrs in endpoints:
+                  try:
+                      r = requests.get(url, headers=hdrs, timeout=10)
+                      if r.status_code != 200:
+                          continue
+                      data = r.json()
+                      status = data.get("Status")
+                      if status == 3:
+                          return "NXDOMAIN"
+                      if status == 0:
+                          return "EXISTS"
+                  except Exception:
+                      continue
+              return "UNKNOWN"
+
+
+          def check_direct_tls(domain: str):
+              """兜底直连 443 检查证书是否有效。返回最晚过期时间或 None。"""
+              try:
+                  ctx = ssl.create_default_context()
+                  with socket.create_connection((domain, 443), timeout=8) as sock:
+                      with ctx.wrap_socket(sock, server_hostname=domain) as ssock:
+                          cert = ssock.getpeercert()
+                          not_after = cert.get("notAfter")
+                          if not_after:
+                              ts = ssl.cert_time_to_seconds(not_after)
+                              dt = datetime.fromtimestamp(ts, tz=timezone.utc)
+                              if dt > NOW:
+                                  return dt
+              except Exception:
+                  pass
+              return None
+
+
+          def evaluate_domain(domain: str):
+              """
+              评估单个域名是否应保留或移除。
+              返回 dict: {domain, action ('keep'|'remove'), status, detail}
+              """
+              # 1. 优先查 Cert Spotter（稳定，且原生覆盖 domain、*.domain、子域名及父级泛域名）
+              cs_ok, cs_valid, cs_err = query_certspotter(domain)
+              if cs_ok and cs_valid:
+                  latest = max(cs_valid)
+                  return {
+                      "domain": domain,
+                      "action": "keep",
+                      "status": "有效",
+                      "detail": f"存在 {len(cs_valid)} 张有效证书（最晚到期 {latest.strftime('%Y-%m-%d')}）",
+                  }
+
+              # 2. 若 Cert Spotter 无有效证书或报错，再查 crt.sh 获取完整历史记录（或作为回退源）
+              crt_ok, crt_total, crt_valid, crt_latest, crt_err = query_crtsh(domain)
+              if crt_ok and crt_valid:
+                  latest = max(crt_valid)
+                  return {
+                      "domain": domain,
+                      "action": "keep",
+                      "status": "有效",
+                      "detail": f"crt.sh 查到 {len(crt_valid)} 张有效证书（最晚到期 {latest.strftime('%Y-%m-%d')}）",
+                  }
+
+              # 3. 两个 CT 数据源都查询失败 -> 跳过并保守保留，避免接口波动导致误删
+              if not cs_ok and not crt_ok:
+                  return {
+                      "domain": domain,
+                      "action": "keep",
+                      "status": "查询失败（保留）",
+                      "detail": f"CT 接口暂不可用（{cs_err}; {crt_err}），跳过本次移除",
+                  }
+
+              # 4. 明确确认过历史有证书，且当前全部已过期 -> 移除
+              if crt_ok and crt_total > 0 and not crt_valid:
+                  exp_str = crt_latest.strftime("%Y-%m-%d") if crt_latest else "未知"
+                  return {
+                      "domain": domain,
+                      "action": "remove",
+                      "status": "全部过期",
+                      "detail": f"共 {crt_total} 张历史证书已全部过期（最后到期 {exp_str}）",
+                  }
+
+              # 5. CT 中无有效证书且无历史记录（或 crt.sh 失败但 Cert Spotter 返回空）：检查 DNS 是否还存在
+              dns_status = check_dns_status(domain)
+              if dns_status == "NXDOMAIN":
+                  return {
+                      "domain": domain,
+                      "action": "remove",
+                      "status": "域名不存在",
+                      "detail": "DNS 返回 NXDOMAIN 且无有效证书",
+                  }
+
+              # 6. DNS 仍存在但无公开 CT 证书记录：尝试直连 443 兜底
+              direct_exp = check_direct_tls(domain)
+              if direct_exp:
+                  return {
+                      "domain": domain,
+                      "action": "keep",
+                      "status": "有效（直连）",
+                      "detail": f"直连 443 证书有效（到期 {direct_exp.strftime('%Y-%m-%d')}）",
+                  }
+
+              # 7. DNS 存活但从未在公开 CT 出现过（可能是纯 HTTP / 自签名证书），保守保留并在报告中提示
+              return {
+                  "domain": domain,
+                  "action": "keep",
+                  "status": "无公开证书（保留）",
+                  "detail": f"无公开 CT 证书记录但 DNS 状态为 {dns_status}，保守保留",
+              }
+
+
+          def main():
+              if not os.path.exists(PCDN_FILE):
+                  print(f"❌ 未找到 {PCDN_FILE}")
+                  sys.exit(1)
+
+              with open(PCDN_FILE, encoding="utf-8") as f:
+                  lines = f.readlines()
+
+              new_lines = []
+              results = []
+              removed = []
+
+              for line in lines:
+                  domain = parse_domain_from_line(line)
+                  if not domain:
+                      new_lines.append(line)
+                      continue
+
+                  print(f"Checking: {domain} ...")
+                  res = evaluate_domain(domain)
+                  results.append(res)
+                  print(f"  -> [{res['action'].upper()}] {res['status']}: {res['detail']}")
+
+                  if res["action"] == "remove":
+                      removed.append(res)
+                  else:
+                      new_lines.append(line)
+
+                  # 适度限速，避免触发公共 API 频率限制
+                  time.sleep(1.5)
+
+              if removed:
+                  with open(PCDN_FILE, "w", encoding="utf-8") as f:
+                      f.writelines(new_lines)
+
+                  names = [r["domain"] for r in removed]
+                  if len(names) <= 3:
+                      subject = f"Remove expired PCDN domains: {', '.join(names)}"
+                  else:
+                      subject = (
+                          f"Remove {len(names)} expired PCDN domains: "
+                          f"{', '.join(names[:3])} (+{len(names) - 3} more)"
+                      )
+
+                  body_lines = [subject, "", "Removed from pcdn.txt:"]
+                  for r in removed:
+                      body_lines.append(f"- {r['domain']} ({r['status']}: {r['detail']})")
+
+                  with open(COMMIT_MSG_FILE, "w", encoding="utf-8") as f:
+                      f.write("\n".join(body_lines) + "\n")
+
+                  print(f"\n✅ 已从 {PCDN_FILE} 移除 {len(removed)} 个域名: {', '.join(names)}")
+              else:
+                  if os.path.exists(COMMIT_MSG_FILE):
+                      os.remove(COMMIT_MSG_FILE)
+                  print("\n✅ 检测完成，无需移除任何域名。")
+
+              # 写入 GitHub Actions Step Summary
+              summary = os.environ.get("GITHUB_STEP_SUMMARY")
+              if summary:
+                  with open(summary, "a", encoding="utf-8") as f:
+                      f.write("### 🔒 PCDN 域名证书巡检报告\n\n")
+                      f.write(
+                          f"- 检测时间 (UTC): `{NOW.strftime('%Y-%m-%d %H:%M:%S')}`\n"
+                          f"- 检测域名数: **{len(results)}**\n"
+                          f"- 本次移除数: **{len(removed)}**\n\n"
+                      )
+                      f.write("| 域名 | 状态 | 处理 | 说明 |\n")
+                      f.write("| :--- | :--- | :--- | :--- |\n")
+                      for r in results:
+                          action_label = "🗑️ 移除" if r["action"] == "remove" else "✅ 保留"
+                          f.write(
+                              f"| `{r['domain']}` | {r['status']} | {action_label} | {r['detail']} |\n"
+                          )
+
+
+          if __name__ == "__main__":
+              main()
+          PYEOF
+
+      - name: Commit and push changes
+        run: |
+          if [ ! -f /tmp/pcdn_commit_msg.txt ]; then
+            echo "No domains removed, skipping commit."
+            exit 0
+          fi
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add pcdn.txt
+          git diff --staged --quiet || (
+            git commit -F /tmp/pcdn_commit_msg.txt &&
+            git push
+          )
