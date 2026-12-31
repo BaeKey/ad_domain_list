@@ -1,5 +1,5 @@
 domain:edge.mountaintoys.cn
-domain:z.cjjd14.com
+domain:cjjd14.com
 domain:vegslb.com
 domain:qrstuvwxyzab.com
 domain:nexusedgeio.com
