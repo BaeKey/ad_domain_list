@@ -8,3 +8,4 @@ domain:ctydoh.cn
 domain:ydycdn.cn
 domain:wmzfylgdsz.com
 domain:qrstuvwxyzab.com
+domain:qtaeixd.com
